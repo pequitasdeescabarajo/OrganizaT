@@ -7,18 +7,6 @@ let tasks = JSON.parse(localStorage.getItem('organizat_tasks') || '[]');
 let trash = JSON.parse(localStorage.getItem('organizat_trash') || '[]');
 let editingId = null;
 
-// Default demo tasks if first visit
-if (tasks.length === 0) {
-  tasks = [
-    { id: 1, text: 'Estudiar para el examen de matemáticas', done: false },
-    { id: 2, text: 'Hacer la tarea de tecnología',          done: true  },
-    { id: 3, text: 'Leer 20 páginas del libro',             done: false },
-    { id: 4, text: 'Hacer ejercicio',                       done: false },
-    { id: 5, text: 'Organizar apuntes de química',          done: true  },
-  ];
-  saveTasks();
-}
-
 // ---------- UTILS ----------
 function saveTasks() {
   localStorage.setItem('organizat_tasks', JSON.stringify(tasks));
