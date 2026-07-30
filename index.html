@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OrganizaT</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="logo">
+        <span class="logo-text">OrganizaT</span>
+        <span class="logo-stars">✦ ✦</span>
+      </div>
+      <p class="tagline">Tu día, tus metas, tu orden.</p>
+
+      <nav class="nav">
+        <a class="nav-item active" data-view="inicio" href="#">
+          <span class="nav-icon">🏠</span> Inicio
+        </a>
+        <a class="nav-item" data-view="todas" href="#">
+          <span class="nav-icon">📋</span> Mis tareas
+        </a>
+        <a class="nav-item" data-view="completadas" href="#">
+          <span class="nav-icon">✅</span> Completadas
+        </a>
+        <a class="nav-item" data-view="papelera" href="#">
+          <span class="nav-icon">🗑️</span> Papelera
+        </a>
+        <a class="nav-item" data-view="acerca" href="#">
+          <span class="nav-icon">ℹ️</span> Acerca de
+        </a>
+      </nav>
+    </div>
+
+    <div class="sticky-note">
+      <p>Pequeños pasos todos los días</p>
+      <span>:)</span>
+    </div>
+
+    <div class="dark-toggle">
+      <span class="moon-icon">🌙</span>
+      <span>Modo oscuro</span>
+      <div class="toggle" id="darkToggle">
+        <div class="toggle-ball"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- HEADER -->
+    <div class="top-bar">
+      <div class="greeting">
+        <h1>¡Hola, Sara! 💜</h1>
+        <p>Aquí tienes tus tareas de hoy ☀️</p>
+      </div>
+      <div class="date-badge">
+        <span class="date-icon">📅</span>
+        <div>
+          <strong id="dateText"></strong>
+          <span id="dayText"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- INPUT -->
+    <div class="input-bar">
+      <input type="text" id="taskInput" placeholder="¿Qué tarea quieres agregar hoy?" />
+      <button id="addBtn">Agregar +</button>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card purple">
+        <span class="stat-icon">📋</span>
+        <div>
+          <strong id="totalCount">0</strong>
+          <span>Tareas totales</span>
+        </div>
+      </div>
+      <div class="stat-card green">
+        <span class="stat-icon">✅</span>
+        <div>
+          <strong id="doneCount">0</strong>
+          <span>Completadas</span>
+        </div>
+      </div>
+      <div class="stat-card yellow">
+        <span class="stat-icon">⭐</span>
+        <div>
+          <strong id="pendingCount">0</strong>
+          <span>Pendientes</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK LIST -->
+    <div class="task-section">
+      <div class="task-header">
+        <h2>Mis tareas</h2>
+        <div class="filter-wrap">
+          <label>Filtrar:</label>
+          <select id="filterSelect">
+            <option value="todas">Todas</option>
+            <option value="pendientes">Pendientes</option>
+            <option value="completadas">Completadas</option>
+          </select>
+        </div>
+      </div>
+
+      <ul class="task-list" id="taskList">
+        <!-- Tasks rendered by JS -->
+      </ul>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <span>🌱</span>
+        <p>¡No hay tareas aquí!</p>
+      </div>
+    </div>
+
+    <!-- FOOTER MOTIVATIONAL -->
+    <div class="motivational">
+      <span class="pot-icon">🪴</span>
+      <p>¡Tú puedes con todo lo que te propongas! 💪✨</p>
+      <span class="heart-icon">💜</span>
+    </div>
+
+  </main>
+
+  <!-- EDIT MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h3>Editar tarea</h3>
+      <input type="text" id="editInput" placeholder="Nueva descripción..."/>
+      <div class="modal-actions">
+        <button id="cancelEdit">Cancelar</button>
+        <button id="saveEdit">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRASH MODAL -->
+  <div class="modal-overlay" id="trashOverlay" style="display:none;">
+    <div class="modal">
+      <h3>🗑️ Papelera</h3>
+      <ul class="task-list" id="trashList"></ul>
+      <div class="modal-actions" style="margin-top:16px;">
+        <button id="emptyTrash" style="background:#e05;">Vaciar papelera</button>
+        <button id="closeTrash">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
